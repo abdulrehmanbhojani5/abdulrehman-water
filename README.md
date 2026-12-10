@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AquaLedger — Water Supply Management System
 
-## Getting Started
+Next.js App Router application for water-can delivery businesses. Deployed on **Vercel** with **MongoDB Atlas** as the primary database.
 
-First, run the development server:
+## Stack
+
+- Next.js (App Router) + TypeScript + Tailwind CSS
+- Auth.js (credentials, HTTP-only cookies, bcrypt)
+- MongoDB Atlas + Mongoose (Decimal128 money, transactions, indexes)
+- Server Actions + REST Route Handlers
+- Recharts, React Hook Form patterns, Zod validation
+
+## Features
+
+- Multi-tenant business + admin registration
+- Customers with per-customer selling prices and opening balances
+- Deliveries that create sales revenue and update inventory
+- Payments that reduce outstanding balance / create advances (credit)
+- Customer ledger that reconciles debit/credit/balance
+- Expenses tracked separately from sales
+- Inventory + inventory transactions
+- Dashboard profit = sales revenue − COGS − expenses (not cash collections)
+
+## Local setup
+
+1. Copy environment file:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Set `MONGODB_URI`, `AUTH_SECRET`, `AUTH_URL`, and `NEXT_PUBLIC_APP_URL`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Install and run:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev
+```
 
-## Learn More
+4. Seed the single admin account (registration is disabled):
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run seed:admin
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Default login: `admin@aqualledger.com` / `Admin@123`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. Open [http://localhost:3000/login](http://localhost:3000/login).
 
-## Deploy on Vercel
+## Production
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See [VERCEL_DEPLOYMENT.md](./VERCEL_DEPLOYMENT.md) for Atlas + Vercel setup.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Health check: `GET /api/health`

@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Serverless-friendly: keep Node APIs available for Mongoose
+  serverExternalPackages: ["mongoose", "bcryptjs"],
   turbopack: {
     rules: {
       "*.css": {
