@@ -20,7 +20,7 @@ export default async function HomePage() {
             <Droplets className="h-5 w-5" />
           </div>
           <span className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight">
-            AquaLedger
+            Abdul Rehman Water Supply
           </span>
         </div>
         <div className="flex items-center gap-3">
@@ -39,7 +39,7 @@ export default async function HomePage() {
             Built for Vercel + MongoDB Atlas
           </p>
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            AquaLedger
+            Water Supply Management
           </h1>
           <p className="mt-4 max-w-xl text-lg text-slate-600">
             Run your water can delivery business with precise customer ledgers,

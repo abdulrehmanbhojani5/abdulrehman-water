@@ -39,7 +39,7 @@ export function Sidebar({ businessName }: { businessName?: string }) {
         </div>
         <div className="min-w-0">
           <p className="truncate font-[family-name:var(--font-display)] text-base font-semibold tracking-tight text-[var(--foreground)]">
-            AquaLedger
+            Abdul Rehman Water Supply
           </p>
           <p className="truncate text-xs text-[var(--muted-foreground)]">
             {businessName || "Water Supply"}

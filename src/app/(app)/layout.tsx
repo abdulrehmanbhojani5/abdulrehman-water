@@ -34,7 +34,7 @@ export default async function AppLayout({
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-between border-b border-[var(--border)] bg-white/80 px-4 py-3 backdrop-blur md:hidden">
           <p className="font-[family-name:var(--font-display)] font-semibold">
-            AquaLedger
+            Abdul Rehman Water Supply
           </p>
           <p className="text-xs text-[var(--muted-foreground)]">
             {session.user.name}

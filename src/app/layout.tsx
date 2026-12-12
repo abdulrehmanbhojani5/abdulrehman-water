@@ -14,7 +14,7 @@ const display = Sora({
 });
 
 export const metadata: Metadata = {
-  title: "AquaLedger | Water Supply Management",
+  title: "Abdul Rehman | Water Supply Management",
   description:
     "Professional water supply management for deliveries, customers, inventory, and accurate financial ledgers.",
 };
