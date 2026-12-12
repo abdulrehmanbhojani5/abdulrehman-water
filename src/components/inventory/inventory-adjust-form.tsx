@@ -24,6 +24,14 @@ const ADJUST_TYPES: AdjustType[] = [
   "recovery",
 ];
 
+const ADJUST_TYPE_LABELS: Record<AdjustType, string> = {
+  purchase: "Purchase (stock lena)",
+  damage: "Damage (kharab)",
+  loss: "Loss (gum)",
+  adjustment: "Adjustment (count theek)",
+  recovery: "Recovery (wapas milna)",
+};
+
 function todayInputDate() {
   return new Date().toISOString().slice(0, 10);
 }
@@ -52,7 +60,7 @@ export function InventoryAdjustForm() {
         toast.error(result.error);
         return;
       }
-      toast.success("Inventory updated");
+      toast.success("Stock update ho gaya");
       setFilledCans("0");
       setEmptyCans("0");
       setReason("");
@@ -66,7 +74,7 @@ export function InventoryAdjustForm() {
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="transactionType">Transaction type</Label>
+          <Label htmlFor="transactionType">Transaction ki qism</Label>
           <Select
             id="transactionType"
             value={transactionType}
@@ -76,34 +84,36 @@ export function InventoryAdjustForm() {
           >
             {ADJUST_TYPES.map((t) => (
               <option key={t} value={t}>
-                {t}
+                {ADJUST_TYPE_LABELS[t]}
               </option>
             ))}
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="filledCans">Filled cans change</Label>
+          <Label htmlFor="filledCans">Bharay cans ka farq</Label>
           <Input
             id="filledCans"
             type="number"
             value={filledCans}
             onChange={(e) => setFilledCans(e.target.value)}
+            placeholder="Plus se stock barhega"
           />
           <p className="text-xs text-[var(--muted-foreground)]">
-            Positive adds stock; negative removes (where allowed).
+            Plus se stock barhta hai; minus se kam (jahan allowed ho).
           </p>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="emptyCans">Empty cans change</Label>
+          <Label htmlFor="emptyCans">Khali cans ka farq</Label>
           <Input
             id="emptyCans"
             type="number"
             value={emptyCans}
             onChange={(e) => setEmptyCans(e.target.value)}
+            placeholder="0"
           />
         </div>
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="transactionDate">Date</Label>
+          <Label htmlFor="transactionDate">Tareekh</Label>
           <Input
             id="transactionDate"
             type="date"
@@ -113,18 +123,18 @@ export function InventoryAdjustForm() {
           />
         </div>
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="reason">Reason</Label>
+          <Label htmlFor="reason">Wajah</Label>
           <Textarea
             id="reason"
             value={reason}
             onChange={(e) => setReason(e.target.value)}
             rows={2}
-            placeholder="Supplier refill, damaged cans, stock count, etc."
+            placeholder="Supplier se stock, kharab cans, ginati theek, waghera"
           />
         </div>
       </div>
       <Button type="submit" disabled={pending}>
-        {pending ? "Saving..." : "Apply adjustment"}
+        {pending ? "Save ho raha hai..." : "Stock adjust karein"}
       </Button>
     </form>
   );

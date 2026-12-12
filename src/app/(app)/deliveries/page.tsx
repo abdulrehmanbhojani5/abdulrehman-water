@@ -18,13 +18,20 @@ import type {
   SerializedDelivery,
 } from "@/types";
 
+const PAYMENT_STATUS_LABELS: Record<string, string> = {
+  paid: "Paid",
+  overpaid: "Zyada ada",
+  partial: "Kuch ada",
+  unpaid: "Ada nahi",
+};
+
 function resolveCustomer(
   customerId: string | PopulatedCustomerRef
 ): { id: string; name: string } {
   if (typeof customerId === "string") {
-    return { id: customerId, name: "Customer" };
+    return { id: customerId, name: "Gahak" };
   }
-  return { id: customerId._id, name: customerId.name ?? "Customer" };
+  return { id: customerId._id, name: customerId.name ?? "Gahak" };
 }
 
 function paymentBadge(
@@ -47,26 +54,26 @@ export default async function DeliveriesPage() {
   return (
     <div>
       <PageHeader
-        title="Deliveries"
-        description="Record can deliveries, returns, and partial payments."
+        title="Delivery"
+        description="Cans ki delivery, wapasi, aur adhi wasooli yahan likhein."
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
         <Card>
           <CardHeader>
-            <CardTitle>Recent deliveries</CardTitle>
-            <CardDescription>Latest 100 delivery records</CardDescription>
+            <CardTitle>Hali delivery</CardTitle>
+            <CardDescription>Aakhri 100 delivery records</CardDescription>
           </CardHeader>
           <CardContent className="overflow-x-auto p-0">
             <table className="w-full min-w-[800px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--border)] bg-[var(--muted)]/40 text-[var(--muted-foreground)]">
-                  <th className="px-4 py-3 font-medium">Date</th>
-                  <th className="px-4 py-3 font-medium">Customer</th>
-                  <th className="px-4 py-3 font-medium text-right">Filled</th>
-                  <th className="px-4 py-3 font-medium text-right">Returned</th>
+                  <th className="px-4 py-3 font-medium">Tareekh</th>
+                  <th className="px-4 py-3 font-medium">Gahak</th>
+                  <th className="px-4 py-3 font-medium text-right">Bharay</th>
+                  <th className="px-4 py-3 font-medium text-right">Wapas</th>
                   <th className="px-4 py-3 font-medium text-right">Total</th>
-                  <th className="px-4 py-3 font-medium text-right">Paid</th>
+                  <th className="px-4 py-3 font-medium text-right">Ada</th>
                   <th className="px-4 py-3 font-medium">Status</th>
                 </tr>
               </thead>
@@ -77,7 +84,7 @@ export default async function DeliveriesPage() {
                       colSpan={7}
                       className="px-4 py-8 text-center text-[var(--muted-foreground)]"
                     >
-                      No deliveries recorded yet.
+                      Abhi koi delivery record nahi.
                     </td>
                   </tr>
                 ) : (
@@ -113,7 +120,7 @@ export default async function DeliveriesPage() {
                         </td>
                         <td className="px-4 py-3">
                           <Badge variant={paymentBadge(d.paymentStatus)}>
-                            {d.paymentStatus}
+                            {PAYMENT_STATUS_LABELS[d.paymentStatus] ?? d.paymentStatus}
                           </Badge>
                         </td>
                       </tr>
@@ -127,9 +134,9 @@ export default async function DeliveriesPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>New delivery</CardTitle>
+            <CardTitle>Nayi delivery</CardTitle>
             <CardDescription>
-              Updates customer ledger, revenue, and inventory.
+              Gahak ka hisab, kamai, aur stock update ho jayega.
             </CardDescription>
           </CardHeader>
           <CardContent>

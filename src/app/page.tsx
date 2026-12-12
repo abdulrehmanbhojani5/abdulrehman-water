@@ -26,7 +26,7 @@ export default async function HomePage() {
         <div className="flex items-center gap-3">
           <Button asChild>
             <Link href="/login">
-              Sign in
+              Login karein
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
@@ -36,20 +36,19 @@ export default async function HomePage() {
       <section className="mx-auto grid w-full max-w-6xl gap-12 px-6 pb-20 pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:pt-16">
         <div>
           <p className="mb-4 inline-flex items-center rounded-full border border-teal-200 bg-white/70 px-3 py-1 text-xs font-medium text-teal-800 backdrop-blur">
-            Built for Vercel + MongoDB Atlas
+            Aap ke pani ke business ke liye
           </p>
           <h1 className="font-[family-name:var(--font-display)] text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            Water Supply Management
+            Pani Supply Management
           </h1>
           <p className="mt-4 max-w-xl text-lg text-slate-600">
-            Run your water can delivery business with precise customer ledgers,
-            inventory tracking, and profit that comes from sales—not cash
-            collections alone.
+            Gahak ka hisab, stock, aur asli munafa — sirf wasooli nahi, delivery
+            ki sales se samjhein ke kitna faida ho raha hai.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild size="lg">
               <Link href="/login">
-                Sign in to dashboard
+                Dashboard par login karein
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </Button>
@@ -61,18 +60,18 @@ export default async function HomePage() {
           <div className="relative space-y-6">
             <Feature
               icon={ShieldCheck}
-              title="Accurate ledgers"
-              text="Deliveries debit, payments credit, advances stay as customer credit."
+              title="Sahi hisab kitab"
+              text="Delivery par gahak ka baqi barhta hai, wasooli par kam hota hai, advance credit rehti hai."
             />
             <Feature
               icon={Boxes}
-              title="Live inventory"
-              text="Track filled, empty, and cans currently with customers."
+              title="Live stock"
+              text="Bharay cans, khali cans, aur jo gahak ke paas hain — sab ek jagah."
             />
             <Feature
               icon={LineChart}
-              title="True profit"
-              text="Revenue from deliveries, costs preserved historically, expenses separate."
+              title="Asli munafa"
+              text="Delivery ki kamai, purani cost, aur alag kharchay — sahi profit dekhein."
             />
           </div>
         </div>

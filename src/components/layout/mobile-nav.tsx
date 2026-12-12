@@ -13,10 +13,10 @@ import { cn } from "@/lib/utils";
 
 const items = [
   { href: "/dashboard", label: "Home", icon: LayoutDashboard },
-  { href: "/customers", label: "Customers", icon: Users },
-  { href: "/deliveries", label: "Deliveries", icon: Truck },
-  { href: "/inventory", label: "Inventory", icon: Boxes },
-  { href: "/reports", label: "More", icon: MoreHorizontal },
+  { href: "/customers", label: "Gahak", icon: Users },
+  { href: "/deliveries", label: "Delivery", icon: Truck },
+  { href: "/inventory", label: "Stock", icon: Boxes },
+  { href: "/reports", label: "Aur", icon: MoreHorizontal },
 ];
 
 export function MobileNav() {

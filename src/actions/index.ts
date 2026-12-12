@@ -44,7 +44,7 @@ export type ActionResult<T = unknown> =
 
 function fail(error: unknown): ActionResult {
   const message =
-    error instanceof Error ? error.message : "Something went wrong";
+    error instanceof Error ? error.message : "Kuch galat ho gaya — dubara try karein";
   return { success: false, error: message };
 }
 
@@ -57,7 +57,7 @@ export async function loginAction(
     password: formData.get("password"),
   });
   if (!parsed.success) {
-    return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+    return { success: false, error: parsed.error.issues[0]?.message ?? "Maloomat theek nahi — dubara check karein" };
   }
 
   try {
@@ -69,7 +69,7 @@ export async function loginAction(
     return { success: true, data: null };
   } catch (error) {
     if (error instanceof AuthError) {
-      return { success: false, error: "Invalid email or password" };
+      return { success: false, error: "Email ya password galat hai" };
     }
     throw error;
   }
@@ -86,7 +86,7 @@ export async function createCustomerAction(
     const session = await requireSession();
     const parsed = customerSchema.safeParse(input);
     if (!parsed.success) {
-      return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+      return { success: false, error: parsed.error.issues[0]?.message ?? "Maloomat theek nahi — dubara check karein" };
     }
     const data = await createCustomer(
       session.user.businessId,
@@ -109,7 +109,7 @@ export async function updateCustomerAction(
     const session = await requireSession();
     const parsed = customerSchema.partial().safeParse(input);
     if (!parsed.success) {
-      return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+      return { success: false, error: parsed.error.issues[0]?.message ?? "Maloomat theek nahi — dubara check karein" };
     }
     const data = await updateCustomer(
       session.user.businessId,
@@ -132,7 +132,7 @@ export async function createDeliveryAction(
     const session = await requireSession();
     const parsed = deliverySchema.safeParse(input);
     if (!parsed.success) {
-      return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+      return { success: false, error: parsed.error.issues[0]?.message ?? "Maloomat theek nahi — dubara check karein" };
     }
     const data = await createDelivery(
       session.user.businessId,
@@ -156,7 +156,7 @@ export async function createPaymentAction(
     const session = await requireSession();
     const parsed = paymentSchema.safeParse(input);
     if (!parsed.success) {
-      return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+      return { success: false, error: parsed.error.issues[0]?.message ?? "Maloomat theek nahi — dubara check karein" };
     }
     const data = await createPayment(
       session.user.businessId,
@@ -179,7 +179,7 @@ export async function createExpenseAction(
     const session = await requireSession();
     const parsed = expenseSchema.safeParse(input);
     if (!parsed.success) {
-      return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+      return { success: false, error: parsed.error.issues[0]?.message ?? "Maloomat theek nahi — dubara check karein" };
     }
     const data = await createExpense(
       session.user.businessId,
@@ -202,7 +202,7 @@ export async function adjustInventoryAction(
     const session = await requireSession();
     const parsed = inventoryAdjustSchema.safeParse(input);
     if (!parsed.success) {
-      return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+      return { success: false, error: parsed.error.issues[0]?.message ?? "Maloomat theek nahi — dubara check karein" };
     }
     await connectDB();
     const data = await adjustInventory({
@@ -238,7 +238,7 @@ export async function updateSettingsAction(
     const session = await requireSession();
     const parsed = settingsSchema.safeParse(input);
     if (!parsed.success) {
-      return { success: false, error: parsed.error.issues[0]?.message ?? "Invalid input" };
+      return { success: false, error: parsed.error.issues[0]?.message ?? "Maloomat theek nahi — dubara check karein" };
     }
     const data = await updateSettings(
       session.user.businessId,

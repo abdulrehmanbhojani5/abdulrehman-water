@@ -16,14 +16,14 @@ export default async function SettingsPage() {
     <div>
       <PageHeader
         title="Settings"
-        description={`Defaults for ${settings.businessName || "your business"}`}
+        description={`${settings.businessName || "Aap ke business"} ke defaults`}
       />
 
       <Card className="max-w-2xl">
         <CardHeader>
           <CardTitle>Business defaults</CardTitle>
           <CardDescription>
-            Used when deliveries do not specify price or cost per can.
+            Jab delivery mein rate ya cost na likho to yeh use honge.
           </CardDescription>
         </CardHeader>
         <CardContent>

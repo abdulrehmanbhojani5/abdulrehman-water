@@ -38,7 +38,7 @@ export function RevenueChart({
               border: "1px solid #e2e8f0",
               fontSize: 12,
             }}
-            formatter={(value) => [`PKR ${Number(value ?? 0).toLocaleString()}`, "Revenue"]}
+            formatter={(value) => [`PKR ${Number(value ?? 0).toLocaleString()}`, "Kamai"]}
           />
           <Area
             type="monotone"

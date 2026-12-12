@@ -25,6 +25,15 @@ const PAYMENT_METHODS: PaymentMethod[] = [
   "other",
 ];
 
+const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  cash: "Cash",
+  bank_transfer: "Bank transfer",
+  jazzcash: "JazzCash",
+  easypaisa: "EasyPaisa",
+  card: "Card",
+  other: "Other",
+};
+
 export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
   const router = useRouter();
   const activeCustomers = useMemo(
@@ -42,7 +51,7 @@ export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!customerId) {
-      toast.error("Select a customer");
+      toast.error("Pehle gahak select karein");
       return;
     }
     setPending(true);
@@ -59,7 +68,7 @@ export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
         toast.error(result.error);
         return;
       }
-      toast.success("Payment recorded");
+      toast.success("Wasooli save ho gayi");
       setAmount("");
       setReferenceNumber("");
       setNotes("");
@@ -73,7 +82,7 @@ export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="paymentCustomer">Customer</Label>
+          <Label htmlFor="paymentCustomer">Gahak</Label>
           <Select
             id="paymentCustomer"
             value={customerId}
@@ -81,7 +90,7 @@ export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
             required
           >
             <option value="" disabled>
-              Select customer
+              Gahak select karein
             </option>
             {activeCustomers.map((c) => (
               <option key={c._id} value={c._id}>
@@ -91,18 +100,18 @@ export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="amount">Amount</Label>
+          <Label htmlFor="amount">Rakam (amount)</Label>
           <Input
             id="amount"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             required
             inputMode="decimal"
-            placeholder="0.00"
+            placeholder="Kitna paisa mila — jaise 500.00"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="paymentDate">Payment date</Label>
+          <Label htmlFor="paymentDate">Wasooli ki tareekh</Label>
           <Input
             id="paymentDate"
             type="date"
@@ -112,7 +121,7 @@ export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="paymentMethod">Method</Label>
+          <Label htmlFor="paymentMethod">Payment ka tareeqa</Label>
           <Select
             id="paymentMethod"
             value={paymentMethod}
@@ -122,7 +131,7 @@ export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
           >
             {PAYMENT_METHODS.map((m) => (
               <option key={m} value={m}>
-                {m.replace("_", " ")}
+                {PAYMENT_METHOD_LABELS[m]}
               </option>
             ))}
           </Select>
@@ -133,7 +142,7 @@ export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
             id="referenceNumber"
             value={referenceNumber}
             onChange={(e) => setReferenceNumber(e.target.value)}
-            placeholder="Txn / receipt ID"
+            placeholder="Transaction ya receipt number"
           />
         </div>
         <div className="space-y-2 sm:col-span-2">
@@ -143,11 +152,12 @@ export function PaymentForm({ customers }: { customers: CustomerOption[] }) {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={2}
+            placeholder="Koi note ho to likhein"
           />
         </div>
       </div>
       <Button type="submit" disabled={pending || activeCustomers.length === 0}>
-        {pending ? "Saving..." : "Record payment"}
+        {pending ? "Save ho raha hai..." : "Wasooli save karein"}
       </Button>
     </form>
   );

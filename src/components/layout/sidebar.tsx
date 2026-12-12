@@ -19,12 +19,12 @@ import { logoutAction } from "@/actions";
 
 const nav = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/customers", label: "Customers", icon: Users },
-  { href: "/deliveries", label: "Deliveries", icon: Truck },
-  { href: "/payments", label: "Payments", icon: Wallet },
-  { href: "/expenses", label: "Expenses", icon: Receipt },
-  { href: "/inventory", label: "Inventory", icon: Boxes },
-  { href: "/reports", label: "Reports", icon: BarChart3 },
+  { href: "/customers", label: "Gahak", icon: Users },
+  { href: "/deliveries", label: "Delivery", icon: Truck },
+  { href: "/payments", label: "Wasooli", icon: Wallet },
+  { href: "/expenses", label: "Kharchay", icon: Receipt },
+  { href: "/inventory", label: "Stock", icon: Boxes },
+  { href: "/reports", label: "Hisab", icon: BarChart3 },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
@@ -42,7 +42,7 @@ export function Sidebar({ businessName }: { businessName?: string }) {
             Abdul Rehman Water Supply
           </p>
           <p className="truncate text-xs text-[var(--muted-foreground)]">
-            {businessName || "Water Supply"}
+            {businessName || "Pani ki supply"}
           </p>
         </div>
       </div>
@@ -76,7 +76,7 @@ export function Sidebar({ businessName }: { businessName?: string }) {
           className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
         >
           <LogOut className="h-4 w-4" />
-          Sign out
+          Logout
         </button>
       </form>
     </aside>

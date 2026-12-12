@@ -16,7 +16,7 @@ const display = Sora({
 export const metadata: Metadata = {
   title: "Abdul Rehman | Water Supply Management",
   description:
-    "Professional water supply management for deliveries, customers, inventory, and accurate financial ledgers.",
+    "Abdul Rehman Water Supply — delivery, gahak, stock, aur sahi hisab kitab ek jagah.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

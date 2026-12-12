@@ -163,7 +163,7 @@ export async function updateCustomer(
     { new: true }
   ).lean();
 
-  if (!customer) throw new Error("Customer not found");
+  if (!customer) throw new Error("Gahak nahi mila");
 
   await writeAuditLog({
     businessId,

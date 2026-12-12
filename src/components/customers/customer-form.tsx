@@ -52,7 +52,7 @@ export function CustomerForm({
         toast.error(result.error);
         return;
       }
-      toast.success("Customer created");
+      toast.success("Gahak add ho gaya");
       setForm({ ...defaultState, sellingPricePerCan: defaultSellingPrice });
       router.refresh();
     } finally {
@@ -64,34 +64,34 @@ export function CustomerForm({
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="name">Name</Label>
+          <Label htmlFor="name">Naam</Label>
           <Input
             id="name"
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
             required
             minLength={2}
-            placeholder="Customer name"
+            placeholder="Yahan gahak ka naam likhein"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="phone">Phone</Label>
+          <Label htmlFor="phone">Phone number</Label>
           <Input
             id="phone"
             value={form.phone}
             onChange={(e) => update("phone", e.target.value)}
             required
             minLength={7}
-            placeholder="03xx xxxxxxx"
+            placeholder="Phone number likhein (03xx xxxxxxx)"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="area">Area</Label>
+          <Label htmlFor="area">Area / Ilaqa</Label>
           <Input
             id="area"
             value={form.area}
             onChange={(e) => update("area", e.target.value)}
-            placeholder="Locality / route"
+            placeholder="Ilaqa ya route likhein"
           />
         </div>
         <div className="space-y-2 sm:col-span-2">
@@ -100,11 +100,11 @@ export function CustomerForm({
             id="address"
             value={form.address}
             onChange={(e) => update("address", e.target.value)}
-            placeholder="Street address"
+            placeholder="Pura address likhein"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="customerType">Customer type</Label>
+          <Label htmlFor="customerType">Gahak ki qism</Label>
           <Select
             id="customerType"
             value={form.customerType}
@@ -131,18 +131,18 @@ export function CustomerForm({
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="sellingPricePerCan">Selling price per can</Label>
+          <Label htmlFor="sellingPricePerCan">Ek can ki selling price (PKR)</Label>
           <Input
             id="sellingPricePerCan"
             value={form.sellingPricePerCan}
             onChange={(e) => update("sellingPricePerCan", e.target.value)}
             required
             inputMode="decimal"
-            placeholder="100.00"
+            placeholder="Jaise 100.00"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="openingBalance">Opening balance (owed)</Label>
+          <Label htmlFor="openingBalance">Opening balance (jitna pehle se baqi ho)</Label>
           <Input
             id="openingBalance"
             value={form.openingBalance}
@@ -152,13 +152,14 @@ export function CustomerForm({
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="openingCanBalance">Opening can balance</Label>
+          <Label htmlFor="openingCanBalance">Pehle se kitni cans gahak ke paas</Label>
           <Input
             id="openingCanBalance"
             type="number"
             min={0}
             value={form.openingCanBalance}
             onChange={(e) => update("openingCanBalance", e.target.value)}
+            placeholder="0"
           />
         </div>
         <div className="space-y-2 sm:col-span-2">
@@ -168,12 +169,12 @@ export function CustomerForm({
             value={form.notes}
             onChange={(e) => update("notes", e.target.value)}
             rows={3}
-            placeholder="Delivery instructions, discounts, etc."
+            placeholder="Delivery ke note, discount, waghera"
           />
         </div>
       </div>
       <Button type="submit" disabled={pending}>
-        {pending ? "Saving..." : "Add customer"}
+        {pending ? "Save ho raha hai..." : "Gahak add karein"}
       </Button>
     </form>
   );

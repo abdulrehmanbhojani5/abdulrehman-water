@@ -11,7 +11,27 @@ import {
 } from "@/components/ui/card";
 import { formatMoney } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
-import type { SerializedExpense } from "@/types";
+import type { ExpenseCategory, PaymentMethod, SerializedExpense } from "@/types";
+
+const CATEGORY_LABELS: Record<ExpenseCategory, string> = {
+  fuel: "Fuel (Diesel/Petrol)",
+  salaries: "Tankha / Salaries",
+  maintenance: "Maintenance",
+  utilities: "Bills (Bijli/Pani)",
+  rent: "Rent",
+  purchase: "Purchase (Stock)",
+  transport: "Transport",
+  other: "Other",
+};
+
+const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  cash: "Cash",
+  bank_transfer: "Bank transfer",
+  jazzcash: "JazzCash",
+  easypaisa: "EasyPaisa",
+  card: "Card",
+  other: "Other",
+};
 
 export default async function ExpensesPage() {
   const [expenses, settings] = await Promise.all([
@@ -23,25 +43,25 @@ export default async function ExpensesPage() {
   return (
     <div>
       <PageHeader
-        title="Expenses"
-        description="Operating costs that reduce monthly profit."
+        title="Kharchay"
+        description="Business ke kharchay jo mahine ke munafe se minus hote hain."
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <Card>
           <CardHeader>
-            <CardTitle>Recent expenses</CardTitle>
-            <CardDescription>Latest 100 entries</CardDescription>
+            <CardTitle>Hali kharchay</CardTitle>
+            <CardDescription>Aakhri 100 entries</CardDescription>
           </CardHeader>
           <CardContent className="overflow-x-auto p-0">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--border)] bg-[var(--muted)]/40 text-[var(--muted-foreground)]">
-                  <th className="px-4 py-3 font-medium">Date</th>
+                  <th className="px-4 py-3 font-medium">Tareekh</th>
                   <th className="px-4 py-3 font-medium">Title</th>
                   <th className="px-4 py-3 font-medium">Category</th>
-                  <th className="px-4 py-3 font-medium text-right">Amount</th>
-                  <th className="px-4 py-3 font-medium">Method</th>
+                  <th className="px-4 py-3 font-medium text-right">Rakam</th>
+                  <th className="px-4 py-3 font-medium">Tareeqa</th>
                 </tr>
               </thead>
               <tbody>
@@ -51,7 +71,7 @@ export default async function ExpensesPage() {
                       colSpan={5}
                       className="px-4 py-8 text-center text-[var(--muted-foreground)]"
                     >
-                      No expenses recorded yet.
+                      Abhi koi kharcha record nahi.
                     </td>
                   </tr>
                 ) : (
@@ -65,15 +85,16 @@ export default async function ExpensesPage() {
                       </td>
                       <td className="px-4 py-3 font-medium">{e.title}</td>
                       <td className="px-4 py-3">
-                        <Badge variant="muted" className="capitalize">
-                          {e.category}
+                        <Badge variant="muted">
+                          {CATEGORY_LABELS[e.category as ExpenseCategory] ?? e.category}
                         </Badge>
                       </td>
                       <td className="px-4 py-3 text-right tabular-nums">
                         {formatMoney(e.amount, currency)}
                       </td>
-                      <td className="px-4 py-3 capitalize">
-                        {e.paymentMethod.replace("_", " ")}
+                      <td className="px-4 py-3">
+                        {PAYMENT_METHOD_LABELS[e.paymentMethod as PaymentMethod] ??
+                          e.paymentMethod}
                       </td>
                     </tr>
                   ))
@@ -85,8 +106,8 @@ export default async function ExpensesPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>New expense</CardTitle>
-            <CardDescription>Included in dashboard profit calculation.</CardDescription>
+            <CardTitle>Naya kharcha</CardTitle>
+            <CardDescription>Dashboard ke munafe mein shamil hoga.</CardDescription>
           </CardHeader>
           <CardContent>
             <ExpenseForm />

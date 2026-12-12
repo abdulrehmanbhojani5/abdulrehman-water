@@ -63,7 +63,7 @@ export async function createPayment(
   await connectDB();
 
   if (compareMoney(input.amount, "0") <= 0) {
-    throw new Error("Payment amount must be greater than zero");
+    throw new Error("Wasooli ki amount zero se zyada honi chahiye");
   }
 
   const session = await mongoose.startSession();

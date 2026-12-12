@@ -26,6 +26,17 @@ const CATEGORIES: ExpenseCategory[] = [
   "other",
 ];
 
+const CATEGORY_LABELS: Record<ExpenseCategory, string> = {
+  fuel: "Fuel (Diesel/Petrol)",
+  salaries: "Tankha / Salaries",
+  maintenance: "Maintenance",
+  utilities: "Bills (Bijli/Pani)",
+  rent: "Rent",
+  purchase: "Purchase (Stock)",
+  transport: "Transport",
+  other: "Other",
+};
+
 const PAYMENT_METHODS: PaymentMethod[] = [
   "cash",
   "bank_transfer",
@@ -34,6 +45,15 @@ const PAYMENT_METHODS: PaymentMethod[] = [
   "card",
   "other",
 ];
+
+const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  cash: "Cash",
+  bank_transfer: "Bank transfer",
+  jazzcash: "JazzCash",
+  easypaisa: "EasyPaisa",
+  card: "Card",
+  other: "Other",
+};
 
 export function ExpenseForm() {
   const router = useRouter();
@@ -61,7 +81,7 @@ export function ExpenseForm() {
         toast.error(result.error);
         return;
       }
-      toast.success("Expense recorded");
+      toast.success("Kharcha save ho gaya");
       setTitle("");
       setAmount("");
       setNotes("");
@@ -75,14 +95,14 @@ export function ExpenseForm() {
     <form onSubmit={onSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="title">Title</Label>
+          <Label htmlFor="title">Naam / title</Label>
           <Input
             id="title"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
             minLength={2}
-            placeholder="e.g. Diesel for route A"
+            placeholder="Jaise route A ka diesel"
           />
         </div>
         <div className="space-y-2">
@@ -94,24 +114,24 @@ export function ExpenseForm() {
           >
             {CATEGORIES.map((c) => (
               <option key={c} value={c}>
-                {c}
+                {CATEGORY_LABELS[c]}
               </option>
             ))}
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="expenseAmount">Amount</Label>
+          <Label htmlFor="expenseAmount">Rakam</Label>
           <Input
             id="expenseAmount"
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             required
             inputMode="decimal"
-            placeholder="0.00"
+            placeholder="Kitna kharcha — jaise 2000.00"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="expenseDate">Expense date</Label>
+          <Label htmlFor="expenseDate">Kharchay ki tareekh</Label>
           <Input
             id="expenseDate"
             type="date"
@@ -121,7 +141,7 @@ export function ExpenseForm() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="expensePaymentMethod">Paid via</Label>
+          <Label htmlFor="expensePaymentMethod">Kis se ada kiya</Label>
           <Select
             id="expensePaymentMethod"
             value={paymentMethod}
@@ -131,7 +151,7 @@ export function ExpenseForm() {
           >
             {PAYMENT_METHODS.map((m) => (
               <option key={m} value={m}>
-                {m.replace("_", " ")}
+                {PAYMENT_METHOD_LABELS[m]}
               </option>
             ))}
           </Select>
@@ -143,11 +163,12 @@ export function ExpenseForm() {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={2}
+            placeholder="Koi tafseel ho to likhein"
           />
         </div>
       </div>
       <Button type="submit" disabled={pending}>
-        {pending ? "Saving..." : "Add expense"}
+        {pending ? "Save ho raha hai..." : "Kharcha add karein"}
       </Button>
     </form>
   );

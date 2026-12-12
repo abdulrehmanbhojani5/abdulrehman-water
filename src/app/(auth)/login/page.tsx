@@ -21,10 +21,10 @@ export default function LoginPage() {
             <Droplets className="h-6 w-6" />
           </div>
           <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold">
-            Sign in to Abdul Rehman Water Supply
+            Abdul Rehman Water Supply — Login
           </h1>
           <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-            Manage deliveries, ledgers, and inventory
+            Delivery, hisab, aur stock yahan se manage karein
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export default function LoginPage() {
               type="email"
               autoComplete="email"
               required
-              placeholder="admin@abdulrehman.com"
+              placeholder="Apna email likhein"
               defaultValue="admin@abdulrehman.com"
             />
           </div>
@@ -50,6 +50,7 @@ export default function LoginPage() {
               autoComplete="current-password"
               required
               minLength={6}
+              placeholder="Password likhein"
             />
           </div>
 
@@ -60,7 +61,7 @@ export default function LoginPage() {
           ) : null}
 
           <Button type="submit" className="w-full" disabled={pending}>
-            {pending ? "Signing in..." : "Sign in"}
+            {pending ? "Login ho raha hai..." : "Login karein"}
           </Button>
         </form>
       </div>

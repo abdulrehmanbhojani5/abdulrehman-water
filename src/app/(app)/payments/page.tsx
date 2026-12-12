@@ -15,15 +15,25 @@ import type {
   PopulatedCustomerRef,
   SerializedCustomer,
   SerializedPayment,
+  PaymentMethod,
 } from "@/types";
+
+const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
+  cash: "Cash",
+  bank_transfer: "Bank transfer",
+  jazzcash: "JazzCash",
+  easypaisa: "EasyPaisa",
+  card: "Card",
+  other: "Other",
+};
 
 function resolveCustomer(
   customerId: string | PopulatedCustomerRef
 ): { id: string; name: string } {
   if (typeof customerId === "string") {
-    return { id: customerId, name: "Customer" };
+    return { id: customerId, name: "Gahak" };
   }
-  return { id: customerId._id, name: customerId.name ?? "Customer" };
+  return { id: customerId._id, name: customerId.name ?? "Gahak" };
 }
 
 export default async function PaymentsPage() {
@@ -37,24 +47,24 @@ export default async function PaymentsPage() {
   return (
     <div>
       <PageHeader
-        title="Payments"
-        description="Customer collections reduce outstanding balances; excess becomes credit."
+        title="Wasooli"
+        description="Gahak se paisa lene par baqi kam hota hai; zyada ada par credit ban jati hai."
       />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <Card>
           <CardHeader>
-            <CardTitle>Recent payments</CardTitle>
-            <CardDescription>Not counted as sales revenue</CardDescription>
+            <CardTitle>Hali wasooli</CardTitle>
+            <CardDescription>Yeh sales revenue mein count nahi hoti</CardDescription>
           </CardHeader>
           <CardContent className="overflow-x-auto p-0">
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--border)] bg-[var(--muted)]/40 text-[var(--muted-foreground)]">
-                  <th className="px-4 py-3 font-medium">Date</th>
-                  <th className="px-4 py-3 font-medium">Customer</th>
-                  <th className="px-4 py-3 font-medium text-right">Amount</th>
-                  <th className="px-4 py-3 font-medium">Method</th>
+                  <th className="px-4 py-3 font-medium">Tareekh</th>
+                  <th className="px-4 py-3 font-medium">Gahak</th>
+                  <th className="px-4 py-3 font-medium text-right">Rakam</th>
+                  <th className="px-4 py-3 font-medium">Tareeqa</th>
                   <th className="px-4 py-3 font-medium">Reference</th>
                 </tr>
               </thead>
@@ -65,12 +75,15 @@ export default async function PaymentsPage() {
                       colSpan={5}
                       className="px-4 py-8 text-center text-[var(--muted-foreground)]"
                     >
-                      No payments recorded yet.
+                      Abhi koi wasooli record nahi.
                     </td>
                   </tr>
                 ) : (
                   payments.map((p) => {
                     const customer = resolveCustomer(p.customerId);
+                    const methodLabel =
+                      PAYMENT_METHOD_LABELS[p.paymentMethod as PaymentMethod] ??
+                      p.paymentMethod;
                     return (
                       <tr
                         key={p._id}
@@ -90,9 +103,7 @@ export default async function PaymentsPage() {
                         <td className="px-4 py-3 text-right font-medium tabular-nums">
                           {formatMoney(p.amount, currency)}
                         </td>
-                        <td className="px-4 py-3 capitalize">
-                          {p.paymentMethod.replace("_", " ")}
-                        </td>
+                        <td className="px-4 py-3">{methodLabel}</td>
                         <td className="px-4 py-3 text-[var(--muted-foreground)]">
                           {p.referenceNumber || "—"}
                         </td>
@@ -107,8 +118,8 @@ export default async function PaymentsPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Record payment</CardTitle>
-            <CardDescription>Posts a credit on the customer ledger.</CardDescription>
+            <CardTitle>Wasooli likhein</CardTitle>
+            <CardDescription>Gahak ke hisab mein credit likhi jayegi.</CardDescription>
           </CardHeader>
           <CardContent>
             <PaymentForm

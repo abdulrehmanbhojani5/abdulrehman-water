@@ -25,6 +25,16 @@ import type {
   SerializedInventoryTransaction,
 } from "@/types";
 
+const TRANSACTION_TYPE_LABELS: Record<string, string> = {
+  purchase: "Purchase",
+  delivery: "Delivery",
+  return: "Return",
+  damage: "Damage",
+  loss: "Loss",
+  adjustment: "Adjustment",
+  recovery: "Recovery",
+};
+
 export default async function InventoryPage() {
   const [data, settings] = await Promise.all([
     fetchInventoryPage(),
@@ -37,47 +47,47 @@ export default async function InventoryPage() {
   return (
     <div>
       <PageHeader
-        title="Inventory"
-        description="Track filled and empty cans in the depot and with customers."
+        title="Stock"
+        description="Depot aur gahakon ke paas bharay aur khali cans ka hisab."
       />
 
       {lowStock ? (
         <p className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Filled cans are at or below the low stock threshold (
-          {settings.lowStockThreshold}). Consider a purchase adjustment.
+          Bharay cans kam stock limit ({settings.lowStockThreshold}) par ya neeche
+          hain. Stock purchase adjust karne par ghaur karein.
         </p>
       ) : null}
 
       <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
-          title="Total cans owned"
+          title="Total cans (malikana)"
           value={inventory.totalCansOwned ?? 0}
           icon={Boxes}
         />
         <StatCard
-          title="Filled cans available"
+          title="Bharay cans (depot)"
           value={inventory.filledCansAvailable}
           icon={Droplets}
           tone={lowStock ? "warning" : "default"}
         />
         <StatCard
-          title="Empty cans available"
+          title="Khali cans (depot)"
           value={inventory.emptyCansAvailable}
           icon={PackageOpen}
         />
         <StatCard
-          title="Cans with customers"
+          title="Gahak ke paas cans"
           value={inventory.cansWithCustomers}
           icon={Users}
         />
         <StatCard
-          title="Damaged cans"
+          title="Kharab cans"
           value={inventory.damagedCans ?? 0}
           icon={AlertTriangle}
           tone="warning"
         />
         <StatCard
-          title="Lost cans"
+          title="Gum cans"
           value={inventory.lostCans ?? 0}
           icon={Ban}
           tone="danger"
@@ -87,21 +97,21 @@ export default async function InventoryPage() {
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_380px]">
         <Card>
           <CardHeader>
-            <CardTitle>Transaction history</CardTitle>
+            <CardTitle>Stock history</CardTitle>
             <CardDescription>
-              Deliveries, returns, purchases, and manual adjustments
+              Delivery, wapasi, purchase, aur manual adjust
             </CardDescription>
           </CardHeader>
           <CardContent className="overflow-x-auto p-0">
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[var(--border)] bg-[var(--muted)]/40 text-[var(--muted-foreground)]">
-                  <th className="px-4 py-3 font-medium">Date</th>
-                  <th className="px-4 py-3 font-medium">Type</th>
-                  <th className="px-4 py-3 font-medium">Customer</th>
-                  <th className="px-4 py-3 font-medium text-right">Filled Δ</th>
-                  <th className="px-4 py-3 font-medium text-right">Empty Δ</th>
-                  <th className="px-4 py-3 font-medium">Reason</th>
+                  <th className="px-4 py-3 font-medium">Tareekh</th>
+                  <th className="px-4 py-3 font-medium">Qism</th>
+                  <th className="px-4 py-3 font-medium">Gahak</th>
+                  <th className="px-4 py-3 font-medium text-right">Bharay Δ</th>
+                  <th className="px-4 py-3 font-medium text-right">Khali Δ</th>
+                  <th className="px-4 py-3 font-medium">Wajah</th>
                 </tr>
               </thead>
               <tbody>
@@ -111,7 +121,7 @@ export default async function InventoryPage() {
                       colSpan={6}
                       className="px-4 py-8 text-center text-[var(--muted-foreground)]"
                     >
-                      No inventory transactions yet.
+                      Abhi koi stock transaction nahi.
                     </td>
                   </tr>
                 ) : (
@@ -134,8 +144,9 @@ export default async function InventoryPage() {
                           {formatDate(t.transactionDate as string)}
                         </td>
                         <td className="px-4 py-3">
-                          <Badge variant="muted" className="capitalize">
-                            {t.transactionType}
+                          <Badge variant="muted">
+                            {TRANSACTION_TYPE_LABELS[String(t.transactionType)] ??
+                              t.transactionType}
                           </Badge>
                         </td>
                         <td className="px-4 py-3">
@@ -144,7 +155,7 @@ export default async function InventoryPage() {
                               href={`/customers/${customer._id}`}
                               className="text-teal-800 hover:underline"
                             >
-                              {customer.name ?? "Customer"}
+                              {customer.name ?? "Gahak"}
                             </Link>
                           ) : (
                             "—"
@@ -170,9 +181,9 @@ export default async function InventoryPage() {
 
         <Card>
           <CardHeader>
-            <CardTitle>Adjust stock</CardTitle>
+            <CardTitle>Stock adjust karein</CardTitle>
             <CardDescription>
-              Manual purchase, damage, loss, recovery, or count correction.
+              Purchase, damage, loss, recovery, ya count theek karna.
             </CardDescription>
           </CardHeader>
           <CardContent>

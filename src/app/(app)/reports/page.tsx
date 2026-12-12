@@ -27,76 +27,72 @@ export default async function ReportsPage() {
   return (
     <div>
       <PageHeader
-        title="Reports"
-        description="Month-to-date financial summary for your water supply business."
+        title="Hisab"
+        description="Is mahine tak aap ke pani business ka mali summary."
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard
-          title="Month revenue (sales)"
+          title="Mahine ki kamai (sales)"
           value={formatMoney(stats.monthRevenue, currency)}
-          hint="From deliveries, not payments"
+          hint="Delivery se — wasooli se nahi"
           icon={TrendingUp}
         />
         <StatCard
-          title="Month expenses"
+          title="Mahine ke kharchay"
           value={formatMoney(stats.monthExpenses, currency)}
           icon={Receipt}
           tone="warning"
         />
         <StatCard
-          title="Month profit"
+          title="Mahine ka munafa"
           value={formatMoney(stats.monthProfit, currency)}
-          hint="Revenue − COGS − expenses"
+          hint="Kamai − cost − kharchay"
           icon={PiggyBank}
           tone="success"
         />
         <StatCard
-          title="Outstanding receivables"
+          title="Baqi wasooli"
           value={formatMoney(stats.outstandingReceivables, currency)}
-          hint="Customers owe you"
+          hint="Gahak abhi kitna dena hain"
           icon={AlertCircle}
           tone="warning"
         />
         <StatCard
-          title="Customer credits"
+          title="Gahak ka advance"
           value={formatMoney(stats.customerCredits, currency)}
-          hint="Advance / overpayment balances"
+          hint="Pehle se jama / zyada ada"
           icon={Wallet}
         />
       </div>
 
       <Card className="mt-6">
         <CardHeader>
-          <CardTitle>How profit is calculated</CardTitle>
-          <CardDescription>Accrual view for the current month</CardDescription>
+          <CardTitle>Munafa kaise nikalta hai</CardTitle>
+          <CardDescription>Is mahine ka accrual hisaab</CardDescription>
         </CardHeader>
         <CardContent className="space-y-3 text-sm text-[var(--muted-foreground)]">
           <p>
             <span className="font-medium text-[var(--foreground)]">
-              Month profit
+              Mahine ka munafa
             </span>{" "}
-            equals{" "}
-            <span className="font-medium text-teal-800">sales revenue</span>{" "}
-            from recorded deliveries minus the{" "}
-            <span className="font-medium text-teal-800">cost of cans</span>{" "}
-            delivered minus{" "}
-            <span className="font-medium text-teal-800">operating expenses</span>{" "}
-            logged on the expenses page.
+            recorded delivery ki{" "}
+            <span className="font-medium text-teal-800">sales kamai</span> minus
+            di gayi cans ki{" "}
+            <span className="font-medium text-teal-800">cost</span> minus kharchay
+            page par likhe{" "}
+            <span className="font-medium text-teal-800">operating kharchay</span>{" "}
+            hota hai.
           </p>
           <p>
-            Customer{" "}
-            <span className="font-medium text-[var(--foreground)]">
-              payments
-            </span>{" "}
-            collect cash against outstanding balances; they do not increase sales
-            revenue. Outstanding receivables show what is still owed on
-            deliveries, while customer credits show prepaid balances.
+            Gahak se{" "}
+            <span className="font-medium text-[var(--foreground)]">wasooli</span>{" "}
+            baqi balance kam karti hai; sales kamai nahi badhati. Baqi wasooli delivery
+            par jo abhi ada nahi hua; advance credit pehle se jama balance dikhati hai.
           </p>
           <p>
-            Current month figures: revenue{" "}
-            {formatMoney(stats.monthRevenue, currency)}, expenses{" "}
-            {formatMoney(stats.monthExpenses, currency)}, profit{" "}
+            Is mahine: kamai {formatMoney(stats.monthRevenue, currency)}, kharchay{" "}
+            {formatMoney(stats.monthExpenses, currency)}, munafa{" "}
             {formatMoney(stats.monthProfit, currency)}.
           </p>
         </CardContent>

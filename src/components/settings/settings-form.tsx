@@ -43,7 +43,7 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
         toast.error(result.error);
         return;
       }
-      toast.success("Settings saved");
+      toast.success("Settings save ho gayi");
       router.refresh();
     } finally {
       setPending(false);
@@ -63,6 +63,7 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
             }
             required
             inputMode="decimal"
+            placeholder="Jaise 100.00"
           />
         </div>
         <div className="space-y-2">
@@ -73,6 +74,7 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
             onChange={(e) => update("defaultCostPerCan", e.target.value)}
             required
             inputMode="decimal"
+            placeholder="Jaise 50.00"
           />
         </div>
         <div className="space-y-2">
@@ -83,6 +85,7 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
             onChange={(e) => update("currency", e.target.value)}
             required
             maxLength={8}
+            placeholder="PKR"
           />
         </div>
         <div className="space-y-2">
@@ -91,6 +94,7 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
             id="invoicePrefix"
             value={form.invoicePrefix}
             onChange={(e) => update("invoicePrefix", e.target.value)}
+            placeholder="WS"
           />
         </div>
         <div className="space-y-2">
@@ -99,11 +103,11 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
             id="businessPhone"
             value={form.businessPhone}
             onChange={(e) => update("businessPhone", e.target.value)}
-            placeholder="Contact number"
+            placeholder="Phone number likhein"
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="lowStockThreshold">Low stock threshold (filled cans)</Label>
+          <Label htmlFor="lowStockThreshold">Kam stock alert (bharay cans)</Label>
           <Input
             id="lowStockThreshold"
             type="number"
@@ -112,6 +116,7 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
             onChange={(e) =>
               update("lowStockThreshold", Number(e.target.value) || 0)
             }
+            placeholder="20"
           />
         </div>
         <div className="space-y-2 sm:col-span-2">
@@ -121,11 +126,12 @@ export function SettingsForm({ initial }: { initial: SettingsFormValues }) {
             value={form.businessAddress}
             onChange={(e) => update("businessAddress", e.target.value)}
             rows={3}
+            placeholder="Shop ya office ka address likhein"
           />
         </div>
       </div>
       <Button type="submit" disabled={pending}>
-        {pending ? "Saving..." : "Save settings"}
+        {pending ? "Save ho raha hai..." : "Save karein"}
       </Button>
     </form>
   );

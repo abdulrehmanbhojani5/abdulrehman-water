@@ -16,6 +16,19 @@ import { formatDate } from "@/lib/utils";
 import { ArrowLeft, CheckCircle2, XCircle } from "lucide-react";
 import type { SerializedCustomerDetail, SerializedLedgerEntry } from "@/types";
 
+const STATUS_LABELS: Record<string, string> = {
+  active: "Active",
+  inactive: "Inactive",
+  blocked: "Blocked",
+};
+
+const TYPE_LABELS: Record<string, string> = {
+  regular: "Regular",
+  wholesale: "Wholesale",
+  retail: "Retail",
+  corporate: "Corporate",
+};
+
 export default async function CustomerDetailPage({
   params,
 }: {
@@ -43,7 +56,7 @@ export default async function CustomerDetailPage({
           <Button variant="outline" size="sm" asChild>
             <Link href="/customers">
               <ArrowLeft className="mr-2 h-4 w-4" />
-              Back to customers
+              Gahak list par wapas
             </Link>
           </Button>
         }
@@ -52,24 +65,24 @@ export default async function CustomerDetailPage({
       <div className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Account balance</CardDescription>
+            <CardDescription>Hisab ka balance</CardDescription>
             <CardTitle className="text-xl">
               {formatMoney(customer.currentBalance, currency)}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-[var(--muted-foreground)]">
-            Positive = customer owes you
+            Plus ka matlab gahak aap ko dena hai
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Cans with customer</CardDescription>
+            <CardDescription>Gahak ke paas cans</CardDescription>
             <CardTitle className="text-xl">{customer.currentCanBalance}</CardTitle>
           </CardHeader>
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Price per can</CardDescription>
+            <CardDescription>Ek can ka rate</CardDescription>
             <CardTitle className="text-xl">
               {formatMoney(customer.sellingPricePerCan, currency)}
             </CardTitle>
@@ -77,23 +90,23 @@ export default async function CustomerDetailPage({
         </Card>
         <Card>
           <CardHeader className="pb-2">
-            <CardDescription>Ledger reconcile</CardDescription>
+            <CardDescription>Hisab match</CardDescription>
             <CardTitle className="flex items-center gap-2 text-base">
               {reconcile.ok ? (
                 <>
                   <CheckCircle2 className="h-5 w-5 text-emerald-600" />
-                  <span className="text-emerald-700">Balanced</span>
+                  <span className="text-emerald-700">Theek hai</span>
                 </>
               ) : (
                 <>
                   <XCircle className="h-5 w-5 text-rose-600" />
-                  <span className="text-rose-700">Mismatch</span>
+                  <span className="text-rose-700">Farq hai</span>
                 </>
               )}
             </CardTitle>
           </CardHeader>
           <CardContent className="text-xs text-[var(--muted-foreground)]">
-            Recorded {formatMoney(reconcile.recorded, currency)} · computed{" "}
+            Record {formatMoney(reconcile.recorded, currency)} · hisaab se{" "}
             {formatMoney(reconcile.computed, currency)}
           </CardContent>
         </Card>
@@ -101,7 +114,7 @@ export default async function CustomerDetailPage({
 
       <Card className="mb-6">
         <CardHeader>
-          <CardTitle>Customer details</CardTitle>
+          <CardTitle>Gahak ki detail</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-3 text-sm sm:grid-cols-2">
           <div>
@@ -109,8 +122,10 @@ export default async function CustomerDetailPage({
             <p>{customer.address || "—"}</p>
           </div>
           <div>
-            <p className="text-[var(--muted-foreground)]">Type</p>
-            <p className="capitalize">{customer.customerType}</p>
+            <p className="text-[var(--muted-foreground)]">Qism</p>
+            <p>
+              {TYPE_LABELS[String(customer.customerType)] ?? customer.customerType}
+            </p>
           </div>
           <div>
             <p className="text-[var(--muted-foreground)]">Status</p>
@@ -123,7 +138,7 @@ export default async function CustomerDetailPage({
                     : "muted"
               }
             >
-              {customer.status}
+              {STATUS_LABELS[String(customer.status)] ?? customer.status}
             </Badge>
           </div>
           <div>
@@ -135,18 +150,18 @@ export default async function CustomerDetailPage({
 
       <Card>
         <CardHeader>
-          <CardTitle>Ledger</CardTitle>
+          <CardTitle>Hisab (ledger)</CardTitle>
           <CardDescription>
-            Debit increases what the customer owes; credit reduces it.
+            Debit se gahak ka baqi barhta hai; credit se kam hota hai.
           </CardDescription>
         </CardHeader>
         <CardContent className="overflow-x-auto p-0">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead>
               <tr className="border-b border-[var(--border)] bg-[var(--muted)]/40 text-[var(--muted-foreground)]">
-                <th className="px-4 py-3 font-medium">Date</th>
-                <th className="px-4 py-3 font-medium">Type</th>
-                <th className="px-4 py-3 font-medium">Description</th>
+                <th className="px-4 py-3 font-medium">Tareekh</th>
+                <th className="px-4 py-3 font-medium">Qism</th>
+                <th className="px-4 py-3 font-medium">Tafseel</th>
                 <th className="px-4 py-3 font-medium text-right">Debit</th>
                 <th className="px-4 py-3 font-medium text-right">Credit</th>
                 <th className="px-4 py-3 font-medium text-right">Balance</th>
@@ -160,7 +175,7 @@ export default async function CustomerDetailPage({
                     colSpan={7}
                     className="px-4 py-8 text-center text-[var(--muted-foreground)]"
                   >
-                    No ledger entries yet.
+                    Abhi koi record nahi.
                   </td>
                 </tr>
               ) : (

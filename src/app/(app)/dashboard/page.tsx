@@ -29,76 +29,76 @@ export default async function DashboardPage() {
     <div>
       <PageHeader
         title="Dashboard"
-        description="Overview of deliveries, revenue, expenses, and inventory."
+        description="Delivery, kamai, kharchay, aur stock ka overview."
       />
 
       <p className="mb-4 rounded-lg border border-[var(--border)] bg-[var(--primary-soft)]/40 px-4 py-3 text-sm text-[var(--muted-foreground)]">
-        <span className="font-medium text-[var(--foreground)]">Month profit</span>{" "}
-        is calculated as sales revenue minus cost of goods minus operating
-        expenses — not cash collections from customers.
+        <span className="font-medium text-[var(--foreground)]">Mahine ka munafa</span>{" "}
+        sales se cost aur operating kharchay minus karke nikalta hai — sirf gahakon
+        se wasooli se nahi.
       </p>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5">
         <StatCard
-          title="Customers"
+          title="Gahak"
           value={stats.totalCustomers}
           hint={`${stats.activeCustomers} active`}
           icon={Users}
         />
         <StatCard
-          title="Today's deliveries"
+          title="Aaj ki delivery"
           value={stats.todayDeliveries}
           icon={Truck}
         />
         <StatCard
-          title="Today's revenue"
+          title="Aaj ki kamai"
           value={formatMoney(stats.todayRevenue)}
           icon={Banknote}
           tone="success"
         />
         <StatCard
-          title="Month revenue"
+          title="Is mahine ki kamai"
           value={formatMoney(stats.monthRevenue)}
           icon={TrendingUp}
         />
         <StatCard
-          title="Month expenses"
+          title="Is mahine ke kharchay"
           value={formatMoney(stats.monthExpenses)}
           icon={Receipt}
           tone="warning"
         />
         <StatCard
-          title="Month profit"
+          title="Mahine ka munafa"
           value={formatMoney(stats.monthProfit)}
           icon={PiggyBank}
           tone="success"
         />
         <StatCard
-          title="Outstanding"
+          title="Baqi wasooli"
           value={formatMoney(stats.outstandingReceivables)}
-          hint="Amount customers owe"
+          hint="Gahak aap ko kitna dena hai"
           icon={AlertCircle}
           tone="warning"
         />
         <StatCard
-          title="Customer credits"
+          title="Gahak ka advance"
           value={formatMoney(stats.customerCredits)}
-          hint="Advance balances"
+          hint="Pehle se jama balance"
           icon={Wallet}
         />
         <StatCard
-          title="Inventory (filled)"
+          title="Stock (bharay cans)"
           value={stats.filledCansAvailable}
-          hint={`${stats.emptyCansAvailable} empty · ${stats.cansWithCustomers} with customers`}
+          hint={`${stats.emptyCansAvailable} khali · ${stats.cansWithCustomers} gahak ke paas`}
           icon={Package}
         />
       </div>
 
       <Card className="mt-6">
         <CardHeader>
-          <CardTitle>Revenue trend</CardTitle>
+          <CardTitle>Kamai ka trend</CardTitle>
           <CardDescription>
-            Daily delivery revenue for the current month
+            Is mahine rozana delivery ki kamai
           </CardDescription>
         </CardHeader>
         <CardContent>
