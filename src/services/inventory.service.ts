@@ -42,7 +42,7 @@ export async function applyDeliveryInventory(params: {
 
   if (inv.filledCansAvailable < params.filledCansDelivered) {
     throw new Error(
-      `Insufficient filled cans. Available: ${inv.filledCansAvailable}, requested: ${params.filledCansDelivered}`
+      `Filled cans kam hain. Available: ${inv.filledCansAvailable}, mangawai: ${params.filledCansDelivered}`
     );
   }
 
@@ -52,7 +52,7 @@ export async function applyDeliveryInventory(params: {
     params.filledCansDelivered - params.emptyCansReturned;
 
   if (inv.cansWithCustomers < 0) {
-    throw new Error("Cans with customers cannot go negative");
+    throw new Error("Gahak ke paas cans negative nahi ho sakti");
   }
 
   await inv.save({ session: params.session });

@@ -83,7 +83,7 @@ export async function createDelivery(
     }).session(session);
 
     if (!customer) {
-      throw new Error("Active customer not found");
+      throw new Error("Active gahak nahi mila");
     }
 
     const settings = await BusinessSettings.findOne({ businessId }).session(

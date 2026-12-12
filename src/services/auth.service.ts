@@ -19,7 +19,7 @@ export async function registerBusinessAdmin(input: RegisterInput) {
     email: input.email.toLowerCase(),
   }).lean();
   if (existing) {
-    throw new Error("An account with this email already exists");
+    throw new Error("Is email se account pehle se maujood hai");
   }
 
   const session = await mongoose.startSession();

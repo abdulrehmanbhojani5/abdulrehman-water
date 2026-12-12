@@ -75,7 +75,7 @@ export async function createPayment(
       businessId,
     }).session(session);
 
-    if (!customer) throw new Error("Customer not found");
+    if (!customer) throw new Error("Gahak nahi mila");
 
     const amount = toDecimal128(input.amount);
     const paymentDate = new Date(input.paymentDate);
