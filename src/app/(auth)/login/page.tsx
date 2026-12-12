@@ -21,7 +21,7 @@ export default function LoginPage() {
             <Droplets className="h-6 w-6" />
           </div>
           <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold">
-            Sign in to AquaLedger
+            Sign in to Abdul Rehman Water Supply
           </h1>
           <p className="mt-1 text-sm text-[var(--muted-foreground)]">
             Manage deliveries, ledgers, and inventory
@@ -37,7 +37,8 @@ export default function LoginPage() {
               type="email"
               autoComplete="email"
               required
-              placeholder="admin@aqualledger.com"
+              placeholder="admin@abdulrehman.com"
+              defaultValue="admin@abdulrehman.com"
             />
           </div>
           <div className="space-y-2">
